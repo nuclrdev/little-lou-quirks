@@ -1,0 +1,17 @@
+Little Lou Quirks
+Copyright 2026 nuclr.dev
+
+The source code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+The following are NOT covered by the Apache License and remain
+Copyright 2026 nuclr.dev, all rights reserved:
+
+  * the Little Lou character: his name, look and personality, as drawn by this plugin
+    and as seen in the Nuclr films and on nuclr.dev;
+  * the voice recordings in src/main/resources/dev/nuclr/plugin/core/lou/voice/*.wav
+    and the lines they speak.
+
+They may be used only as part of this plugin, running inside Nuclr Commander. Using
+them elsewhere, in other software, videos or products, requires written permission
+from nuclr.dev.

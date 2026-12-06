@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "version": "${project.version}",
+  "platformSdkVersion": "${platform.sdk.min.version}",
+	"plugins": [
+		{
+			"class": "dev.nuclr.plugin.core.lou.LittleLouPlugin",
+			"type": "QuickView",
+			"id": "dev.nuclr.plugin.core.lou",
+			"name": "Little Lou",
+			"version": "${project.version}",
+			"description": "Little Lou, the stickman from the films, lives on the function key bar. Commander and any plugin can make him wave, cheer, sulk, dance or say something silly.",
+			"author": "Nuclr Development Team",
+			"license": "Apache-2.0",
+			"website": "https://nuclr.dev",
+			"pageUrl": "https://github.com/nuclrdev/little-lou-quirks",
+			"docUrl": "https://github.com/nuclrdev/little-lou-quirks",
+			"developer": "Official",
+			"singleton": true,
+			"priority": 0
+		}
+	]
+}
