@@ -216,6 +216,11 @@ final class LouShow {
 		return queue.size();
 	}
 
+	/** What he says out loud for the act he is in, or {@code null}. */
+	String spoken() {
+		return (phase == Phase.PERFORMING || phase == Phase.RUNNING) && current != null ? current.spoken() : null;
+	}
+
 	/** What his bubble says right now, or {@code null}. */
 	String bubble() {
 		return (phase == Phase.PERFORMING || phase == Phase.RUNNING) && current != null ? current.text() : null;
@@ -228,6 +233,11 @@ final class LouShow {
 	/** What he carries right now. */
 	Act.Prop prop() {
 		return phase == Phase.PERFORMING ? current.act().prop() : Act.Prop.NONE;
+	}
+
+	/** What he wears right now: the hat of the act he is in, or walking in for. */
+	Hat hat() {
+		return current == null || phase == Phase.LINGERING || phase == Phase.LEAVING ? Hat.NONE : current.hat();
 	}
 
 	/** Seconds into the current act, for props that move. */

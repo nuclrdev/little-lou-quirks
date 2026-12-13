@@ -141,6 +141,72 @@ final class StickFigure {
 		g.draw(new QuadCurve2D.Double(hand[0] - 2, hand[1] - 18, hand[0] + 1, hand[1] - 23, hand[0] - 2, hand[1] - 28));
 	}
 
+	/** His hat, on top of {@code head}, in figure units; the tip leans the way he faces. */
+	static void paintHat(Graphics2D g, Hat hat, Point2D.Double head, int face) {
+		if (hat == null || hat == Hat.NONE) {
+			return;
+		}
+		double hx = head.x, top = head.y - HEAD * 0.55;
+		BasicStroke halo = new BasicStroke(5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+		BasicStroke ink = new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+		switch (hat) {
+			case SANTA -> {
+				Path2D.Double cone = new Path2D.Double();
+				cone.moveTo(hx - HEAD, top);
+				cone.quadTo(hx - face * 4, top - 40, hx - face * 30, top - 30);
+				cone.lineTo(hx + HEAD, top);
+				cone.closePath();
+				var brim = new RoundRectangle2D.Double(hx - HEAD - 4, top - 6, HEAD * 2 + 8, 12, 12, 12);
+				var bobble = circle(hx - face * 30, top - 30, 7);
+				outlineThenFill(g, halo, ink, cone, new Color(0xd62828));
+				outlineThenFill(g, halo, ink, brim, Color.WHITE);
+				outlineThenFill(g, halo, ink, bobble, Color.WHITE);
+			}
+			case PARTY -> {
+				Path2D.Double cone = new Path2D.Double();
+				cone.moveTo(hx - 15, top);
+				cone.lineTo(hx + face * 6, top - 46);
+				cone.lineTo(hx + 15, top);
+				cone.closePath();
+				outlineThenFill(g, halo, ink, cone, YELLOW);
+				var saved = g.getClip();
+				g.clip(cone);
+				g.setColor(new Color(0x7b4dff));
+				g.setStroke(new BasicStroke(5f));
+				for (int i = 0; i < 4; i++) {
+					double y = top - 6 - i * 12;
+					g.draw(new java.awt.geom.Line2D.Double(hx - 20, y + 6, hx + 20, y - 6));
+				}
+				g.setClip(saved);
+				g.setColor(INK);
+				g.setStroke(ink);
+				g.draw(cone);
+				outlineThenFill(g, halo, ink, circle(hx + face * 6, top - 47, 5), new Color(0xff4d8d));
+			}
+			case BOSS -> {
+				var crown = new java.awt.geom.Rectangle2D.Double(hx - 17, top - 40, 34, 38);
+				var brim = new RoundRectangle2D.Double(hx - 29, top - 6, 58, 8, 6, 6);
+				outlineThenFill(g, halo, ink, crown, INK);
+				outlineThenFill(g, halo, ink, brim, INK);
+				g.setColor(YELLOW);
+				g.fill(new java.awt.geom.Rectangle2D.Double(hx - 17, top - 13, 34, 6));
+			}
+			default -> {
+			}
+		}
+	}
+
+	private static void outlineThenFill(Graphics2D g, BasicStroke halo, BasicStroke ink, java.awt.Shape shape, Color fill) {
+		g.setColor(HALO);
+		g.setStroke(halo);
+		g.draw(shape);
+		g.setColor(fill);
+		g.fill(shape);
+		g.setColor(INK);
+		g.setStroke(ink);
+		g.draw(shape);
+	}
+
 	/**
 	 * What he carries over his head for some acts, drawn in figure units around {@code head}.
 	 */

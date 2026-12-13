@@ -23,6 +23,26 @@ class LouCommandTest {
 	}
 
 	@Test
+	void wearsTheHatHeIsGiven() {
+		assertEquals(Hat.SANTA, LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "wave", LouEvents.HAT, " Santa ")).hat());
+		assertEquals(Hat.BOSS, LouCommand.from(LouEvents.SAY, Map.of(LouEvents.TEXT, "Hi", LouEvents.HAT, "boss")).hat());
+		assertEquals(Hat.NONE, LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "wave", LouEvents.HAT, "crown")).hat());
+		assertEquals(Hat.NONE, LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "wave")).hat());
+	}
+
+	@Test
+	void speaksTheVoiceLineWhenThereIsOne() {
+		LouCommand voiced = LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "shrug",
+				LouEvents.LINE, "Claude is out of tokens. I checked its pockets. Empty.",
+				LouEvents.VOICE, "I checked its pockets. Empty."));
+		LouCommand plain = LouCommand.from(LouEvents.SAY, Map.of(LouEvents.TEXT, "Hello"));
+
+		assertEquals("Claude is out of tokens. I checked its pockets. Empty.", voiced.text());
+		assertEquals("I checked its pockets. Empty.", voiced.spoken());
+		assertEquals("Hello", plain.spoken());
+	}
+
+	@Test
 	void sayIsTalking() {
 		LouCommand command = LouCommand.from(LouEvents.SAY, Map.of(LouEvents.TEXT, "Hello"));
 

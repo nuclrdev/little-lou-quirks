@@ -78,6 +78,7 @@ final class LouStage extends JComponent {
 				figure.translate(HIP_X, hipY);
 				figure.scale(SCALE, SCALE);
 				head = StickFigure.paint(figure, pose, show.face(), show.prop() == Act.Prop.SHADES);
+				StickFigure.paintHat(figure, show.hat(), head, show.face());
 				StickFigure.paintProp(figure, show.prop(), head, show.actTime());
 			} finally {
 				figure.dispose();
@@ -90,7 +91,8 @@ final class LouStage extends JComponent {
 
 			String text = show.bubble();
 			bubble = text == null ? null : paintBubble(g, text, show.shout(), headX,
-					headTop - (show.prop() == Act.Prop.NONE || show.prop() == Act.Prop.SHADES ? 6 : 40));
+					headTop - (show.prop() == Act.Prop.NONE || show.prop() == Act.Prop.SHADES
+							? show.hat() == Hat.NONE ? 6 : 24 : 40));
 		} finally {
 			g.dispose();
 		}

@@ -86,7 +86,7 @@ public class LittleLouPlugin implements QuickViewNuclrPlugin, NuclrEventListener
 		if (live == null || disabled()) {
 			return;
 		}
-		if (LouEvents.HIDE.equals(type)) {
+		if (LouEvents.HIDE.equals(type) || hidden()) {
 			live.hide();
 			return;
 		}
@@ -106,6 +106,16 @@ public class LittleLouPlugin implements QuickViewNuclrPlugin, NuclrEventListener
 		try {
 			Object ids = context == null ? null : context.getSettings().get("plugins", "disabled");
 			return ids instanceof Collection<?> list && list.contains(ID);
+		} catch (RuntimeException e) {
+			return false;
+		}
+	}
+
+	/** Whether the user hid him, from any plugin's menu: he stays away until they bring him back. */
+	private boolean hidden() {
+		try {
+			Object value = context == null ? null : context.getSettings().get(LouEvents.SETTINGS, LouEvents.HIDDEN);
+			return Boolean.TRUE.equals(value) || "true".equals(String.valueOf(value));
 		} catch (RuntimeException e) {
 			return false;
 		}

@@ -18,7 +18,7 @@ package dev.nuclr.plugin.core.lou;
  */
 public final class LouEvents {
 
-	/** Perform an act: keys {@link #ACTION}, optionally {@link #LINE}, {@link #SHOUT}, {@link #SECONDS}. */
+	/** Perform an act: keys {@link #ACTION}, optionally {@link #LINE}, {@link #SHOUT}, {@link #SECONDS}, {@link #HAT}. */
 	public static final String DO = "lou.do";
 
 	/** Say something while standing about: key {@link #TEXT}, optionally {@link #SHOUT}, {@link #SECONDS}. */
@@ -41,6 +41,24 @@ public final class LouEvents {
 
 	/** How long the act lasts, 1 to 20 seconds (Number); by default long enough to read the bubble. */
 	public static final String SECONDS = "seconds";
+
+	/**
+	 * What he says out loud when it is not the whole bubble (String): a fixed part of a line that
+	 * also shows a name or a number, so a recording of that part can play. By default the bubble.
+	 */
+	public static final String VOICE = "voice";
+
+	/** What he wears on his head for the act (String): santa, party or boss; none by default. */
+	public static final String HAT = "hat";
+
+	/** The settings namespace Lou keeps his switches in. */
+	public static final String SETTINGS = "LittleLou";
+
+	/**
+	 * Settings key: {@code true} while the user has hidden Lou, from Lou's own menu or from any
+	 * plugin's. He ignores every event until it is {@code false} again, across restarts.
+	 */
+	public static final String HIDDEN = "hidden";
 
 	private LouEvents() {
 	}

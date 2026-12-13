@@ -21,8 +21,8 @@ bus.emit("lou.hide");
 
 | Event | Keys | What he does |
 |---|---|---|
-| `lou.do` | `action` (required), `say`, `shout`, `seconds` | performs an act, saying `say` in his bubble |
-| `lou.say` | `text` (required), `shout`, `seconds` | stands about and says `text` |
+| `lou.do` | `action` (required), `say`, `shout`, `seconds`, `hat`, `voice` | performs an act, saying `say` in his bubble |
+| `lou.say` | `text` (required), `shout`, `seconds`, `hat`, `voice` | stands about and says `text` |
 | `lou.hide` | none | forgets everything queued and walks off |
 
 - `action`: `wave`, `cheer`, `sad` (own rain cloud), `dance`, `panic`, `dizzy` (stars), `sit`
@@ -31,6 +31,11 @@ bus.emit("lou.hide");
 - `say` / `text`: up to 140 characters; longer lines are cut. Lou speaks English only.
 - `shout`: `true` for a yellow, bigger bubble.
 - `seconds`: 1 to 20. By default the act lasts long enough to read the bubble.
+- `voice`: what he says out loud when it is not the whole bubble, such as the fixed part of a
+  line that also shows a name or a number ("I checked its pockets. Empty." for "Claude is out of
+  tokens. I checked its pockets. Empty."), so a recording of that part plays.
+- `hat`: `santa`, `party` or `boss` (a top hat) for him to wear during the act. Unknown hats are
+  ignored.
 
 Acts queue up and play back to back. A burst of more than six waiting acts is dropped, so a
 plugin in a loop cannot keep him busy for minutes. Unknown actions are ignored.
@@ -38,7 +43,7 @@ plugin in a loop cannot keep him busy for minutes. Unknown actions are ignored.
 ## His voice
 
 Lou talks in the films' ElevenLabs "Little Lou" voice when he has a recording of the line:
-the website's lines plus a few made for Commander, all listed in
+the website's lines plus the ones made for Commander and for AI Projects' coach, all listed in
 `src/main/resources/dev/nuclr/plugin/core/lou/voice/lines.tsv`. Case, spacing and punctuation
 do not matter when matching. Any other line gets a squeak, and the bubble still shows it.
 
@@ -51,6 +56,9 @@ A new line takes an ElevenLabs clip in the same voice (Eleven v3), re-encoded wi
 - Click Lou and he reacts. Right-click him to mute his squeak or send him home until Commander
   restarts.
 - Disabling the plugin in Plugin Management silences him at once.
+- A plugin may offer to hide him for good: it sets `hidden` to `true` in the `LittleLou` settings
+  namespace (`LouEvents.SETTINGS`, `LouEvents.HIDDEN`) and sends `lou.hide`. He then ignores every
+  event, across restarts, until `hidden` is `false` again. AI Projects does this from its UI menu.
 
 ## Licence
 

@@ -135,7 +135,7 @@ final class LouDirector {
 
 		show.tick(dt, pane.getWidth());
 		if (show.takeFreshLine() && !muted()) {
-			voice.speak(show.bubble(), show.phase() == LouShow.Phase.RUNNING);
+			voice.speak(show.spoken(), show.phase() == LouShow.Phase.RUNNING);
 		}
 
 		int floor = floorY();

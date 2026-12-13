@@ -51,3 +51,46 @@ greet-clock	Good morning! Or whatever time it is. I do not have a clock.
 greet-up	Commander is up! I am up! Everybody is up!
 greet-coffee	Morning. Coffee first. Then files.
 greet-panels	Welcome back. Your panels are exactly where you left them.
+# Coach lines: what AI Projects has Lou say about the agents (LouCoach); made 2026-12-13.
+coach-back	I'm back! Did the agents miss me? They did not notice.
+coach-wrapped-open	Look at you and your agents! What a year.
+coach-up	I'm up! I was not sleeping. I was resting my eyes.
+coach-midnight	Past midnight. The agents do not sleep. You should.
+coach-team-lead	A Team Lead! Somebody get this agent a hat. Oh wait, I have one.
+coach-worktree	An agent in a worktree of its own. Own desk, own mess.
+coach-five	Five agents at once! I am juggling!
+coach-ten	Ten agents at once! Juggling level: expert.
+coach-first	My first agent turn with you. They grow up so fast.
+coach-catch	Good catch. I did not like that one either.
+coach-push	A git push on a Friday afternoon? I am not watching. I am covering my eyes.
+coach-scheduled	A scheduled prompt just ran. The agents work while you sleep now.
+coach-sleep	Zzz. Wake me when an agent needs you.
+coach-wrapped	Your year with agents is ready! UI menu, Lou Wrapped.
+coach-christmas	Merry Christmas! The agents got you nothing. I got you this hat.
+coach-last-day	Last day of the year! Your year with agents is in the UI menu, Lou Wrapped.
+coach-new-year	Happy New Year! A fresh context window for everyone.
+coach-anniversary-1	One year of agents together! Happy anniversary.
+coach-friday-13	Friday the 13th. I knocked on wood twice. Agents, be careful today.
+coach-monday-quiet	Happy Monday! Mondays are your quiet day. I checked the numbers.
+coach-monday-busy	Happy Monday! Your busiest day of the week. Agents, stretch.
+coach-monday	Happy Monday! The agents missed you. I did not. Okay, a bit.
+coach-friday	Happy Friday! The agents want the weekend off too. They will not get it.
+coach-saturday	Saturday? Bold. The agents did not expect you.
+coach-sunday	Sunday agents. I brought coffee. Just one, it is mine.
+coach-pockets	I checked its pockets. Empty.
+coach-errors	Three errors in a row. Pat, pat.
+coach-right	You are absolutely right! Again.
+coach-coffee	Finished while you were getting coffee!
+coach-orchestra	Bravo, orchestra!
+coach-record	New record! Most productive day ever!
+coach-tokens-1m	One million tokens! The agents read more than I ever will.
+coach-tokens-10m	Ten million tokens! The agents read more than I ever will.
+coach-tokens-100m	A hundred million tokens! The agents read more than I ever will.
+coach-tokens-1b	One billion tokens! The agents read more than I ever will.
+coach-yes-100	A hundred times you said yes. Trust issues: none.
+coach-yes-1000	A thousand times you said yes. Trust issues: none.
+coach-yes-10000	Ten thousand times you said yes. Trust issues: none.
+coach-wrap-up	Five o'clock! Time to wrap up.
+coach-timing	This one is taking a while. I am timing it.
+coach-anniversary	Happy anniversary!
+coach-streak	A streak! The agents are tired. I am not.
