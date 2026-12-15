@@ -1,5 +1,7 @@
 package dev.nuclr.plugin.core.lou;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.Locale;
 
 /**
@@ -23,6 +25,15 @@ enum Hat {
 
 	String id() {
 		return id;
+	}
+
+	/**
+	 * What he wears on {@code date} when the act gives him nothing: {@link #SANTA} from
+	 * 1 December to 7 January, so Orthodox Christmas gets one too, else {@link #NONE}.
+	 */
+	static Hat season(LocalDate date) {
+		return date.getMonth() == Month.DECEMBER || date.getMonth() == Month.JANUARY && date.getDayOfMonth() <= 7
+				? SANTA : NONE;
 	}
 
 	/** The hat called {@code name}, case and blanks aside, or {@link #NONE}. */

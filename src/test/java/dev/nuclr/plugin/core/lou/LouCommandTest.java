@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -28,6 +29,15 @@ class LouCommandTest {
 		assertEquals(Hat.BOSS, LouCommand.from(LouEvents.SAY, Map.of(LouEvents.TEXT, "Hi", LouEvents.HAT, "boss")).hat());
 		assertEquals(Hat.NONE, LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "wave", LouEvents.HAT, "crown")).hat());
 		assertEquals(Hat.NONE, LouCommand.from(LouEvents.DO, Map.of(LouEvents.ACTION, "wave")).hat());
+	}
+
+	@Test
+	void wearsSantasHatOverChristmas() {
+		assertEquals(Hat.NONE, Hat.season(LocalDate.of(2026, 11, 30)));
+		assertEquals(Hat.SANTA, Hat.season(LocalDate.of(2026, 12, 1)));
+		assertEquals(Hat.SANTA, Hat.season(LocalDate.of(2026, 12, 25)));
+		assertEquals(Hat.SANTA, Hat.season(LocalDate.of(2027, 1, 7)));
+		assertEquals(Hat.NONE, Hat.season(LocalDate.of(2027, 1, 8)));
 	}
 
 	@Test
