@@ -150,18 +150,6 @@ final class StickFigure {
 		BasicStroke halo = new BasicStroke(5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 		BasicStroke ink = new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 		switch (hat) {
-			case SANTA -> {
-				Path2D.Double cone = new Path2D.Double();
-				cone.moveTo(hx - HEAD, top);
-				cone.quadTo(hx - face * 4, top - 40, hx - face * 30, top - 30);
-				cone.lineTo(hx + HEAD, top);
-				cone.closePath();
-				var brim = new RoundRectangle2D.Double(hx - HEAD - 4, top - 6, HEAD * 2 + 8, 12, 12, 12);
-				var bobble = circle(hx - face * 30, top - 30, 7);
-				outlineThenFill(g, halo, ink, cone, new Color(0xd62828));
-				outlineThenFill(g, halo, ink, brim, Color.WHITE);
-				outlineThenFill(g, halo, ink, bobble, Color.WHITE);
-			}
 			case PARTY -> {
 				Path2D.Double cone = new Path2D.Double();
 				cone.moveTo(hx - 15, top);

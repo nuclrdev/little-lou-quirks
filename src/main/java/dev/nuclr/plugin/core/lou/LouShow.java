@@ -1,6 +1,5 @@
 package dev.nuclr.plugin.core.lou;
 
-import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -236,10 +235,9 @@ final class LouShow {
 		return phase == Phase.PERFORMING ? current.act().prop() : Act.Prop.NONE;
 	}
 
-	/** What he wears right now: the hat of the act he is in, or walking in for, else the season's. */
+	/** What he wears right now: the hat of the act he is in, or walking in for. */
 	Hat hat() {
-		Hat hat = current == null || phase == Phase.LINGERING || phase == Phase.LEAVING ? Hat.NONE : current.hat();
-		return hat == Hat.NONE ? Hat.season(LocalDate.now()) : hat;
+		return current == null || phase == Phase.LINGERING || phase == Phase.LEAVING ? Hat.NONE : current.hat();
 	}
 
 	/** Seconds into the current act, for props that move. */

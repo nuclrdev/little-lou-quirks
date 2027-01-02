@@ -34,7 +34,7 @@ bus.emit("lou.hide");
 - `voice`: what he says out loud when it is not the whole bubble, such as the fixed part of a
   line that also shows a name or a number ("I checked its pockets. Empty." for "Claude is out of
   tokens. I checked its pockets. Empty."), so a recording of that part plays.
-- `hat`: `santa`, `party` or `boss` (a top hat) for him to wear during the act. Unknown hats are
+- `hat`: `party` or `boss` (a top hat) for him to wear during the act. Unknown hats are
   ignored.
 
 Acts queue up and play back to back. A burst of more than six waiting acts is dropped, so a

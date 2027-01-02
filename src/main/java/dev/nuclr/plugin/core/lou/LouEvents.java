@@ -48,7 +48,7 @@ public final class LouEvents {
 	 */
 	public static final String VOICE = "voice";
 
-	/** What he wears on his head for the act (String): santa, party or boss; none by default. */
+	/** What he wears on his head for the act (String): party or boss; none by default. */
 	public static final String HAT = "hat";
 
 	/** The settings namespace Lou keeps his switches in. */
